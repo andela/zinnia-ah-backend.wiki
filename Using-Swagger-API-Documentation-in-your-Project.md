@@ -42,19 +42,8 @@ the *@swagger* comment, should be followed by the API path `/api/v1/some/awesome
 */
 
 ```
-| Methods | description |
-| ------- | ----------- |
-| apiPath | the actual route Path for your api. ie. `/api/v1/users/login` |
-| method | the request methods to be used. e.g **POST, GET, PATCH, DELETE, etc** |
-| group | |
-| routeDescription | a short description of what the API route does e.g users can authenticate users session |
-| responseType | expected response content type. eg. application/json |
-| inputName | specify input name, if needed |
-| inputDescription | describe input, what does the input do |
-| responseCode | the status code for the expected response. i.e: **200:** |
-| responseDescription | the description of the expected status code |
-
 ## Sample Template
+**You can *Copy and Edit* Template for your use case**
 ```
 /**
  * @swagger
@@ -76,14 +65,6 @@ the *@swagger* comment, should be followed by the API path `/api/v1/some/awesome
  *     responses:
  *       {responseCode}:
  *         description: {responseDescription}
- *       400:
- *         description: Bad request.
- *       401:
- *         description: Authorization information is missing or invalid.
- *       404:
- *        description: A user with the specified ID was not found.
- *       5XX:
- *        description: Unexpected error.
  */
 ```
 
@@ -119,72 +100,15 @@ the *@swagger* comment, should be followed by the API path `/api/v1/some/awesome
  *        description: Unexpected error.
  */
 ```
-***
- /**
- * @swagger
- * definition:
- *    default:
- *    users:
- *    profiles:
- *    articles:
- *    tags:
- */
-```
 
-```
-/**
- * @swagger
- * /api/users:
- *   post:
- *     tags:
- *       - tags
- *     description: Creates a new user
- *     produces:
- *       - application/json
- *     parameters:
- *       - name: tarun
- *         description: user object
- *         in: body
- *         required: true
- *         schema:
- *           $ref: '#/definitions/user'
- *     responses:
- *       200:
- *         description: describe 200
- *       400:
- *         description: describe 400
- *       401:
- *         description: describe 401
- *       404:
- *        description: describe 404
- *       5XX:
- *        description: describe 5XX 
- */
-```
-/**
- * @swagger
- *
- * /api/v1/welcome:
- *   get:
- *     description: Default Welcome Message
- *     produces:
- *       - application/json
- *     request:
- *         content:
- *         - application/json
- *         schema:
- *           type: array
- *           items:
- *         $ref: '#/definitions/default'
- *     responses:
- *       200:
- *         description: welcome message
- *       400:
- *         description: Bad request.
- *       401:
- *         description: Authorization information is missing or invalid.
- *       404:
- *        description: A user with the specified ID was not found.
- *       5XX:
- *        description: Unexpected error.
- */
+| Methods | description |
+| ------- | ----------- |
+| apiPath | the actual route Path for your api. ie. `/api/v1/users/login` |
+| method | the request methods to be used. e.g **POST, GET, PATCH, DELETE, etc** |
+| group | |
+| routeDescription | a short description of what the API route does e.g users can authenticate users session |
+| responseType | expected response content type. eg. application/json |
+| inputName | specify input name, if needed |
+| inputDescription | describe input, what does the input do |
+| responseCode | the status code for the expected response. i.e: **200:** |
+| responseDescription | the description of the expected status code |
