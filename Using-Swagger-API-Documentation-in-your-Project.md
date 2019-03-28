@@ -2,14 +2,14 @@
 
 #### THIS IS NOT A GUIDE ON HOW TO INSTALL OR CONFIGURE SWAGGER.
 
-#### The syntex used in writing API documentation for this project.
+#### The syntax used in writing API documentation for this project.
 
 | SYNTEX | DESCRIPTION |
 | ------ | ----------- |
-| @swagger | start tag, must place before defination of any api comment |
+| @swagger | start tag, must be placed before defination of any api comment |
 | $ref: '#/defination/{group}'| used to reference api defination group |
-| parameters: | specify the parameters that an api should use. |
-|  - name:  {inputName} | specify the name an input parameter. |
+| parameters: | specify the parameters that an api should use for request testing. |
+|  - name:  {inputName} | specify the name for an input parameter. |
 |    description: {description} | describe the above input parameter. it's optional |
 |    required: [true/false] | specify is the input about is required. if not specified it returns false |
 | ------ | -------- |
@@ -21,8 +21,9 @@
 | content: | specify the content type to be sent |
 | - {content/Type} | specify the content type as above. e.g: - application/json|
 | ------- | ------- |
+#### Parameters are optional, so it can be omited.
 
-To allow swagger-jsdoc to compile a comment the comment must follow the [jsdoc](http://usejsdoc.org) comment style and *@swagger* description should start the comment.
+To allow swagger-jsdoc to compile a comment, the comment must follow the [jsdoc](http://usejsdoc.org) comment style and *@swagger* description should start the comment.
 ``` 
 /**
 * @swagger
@@ -39,17 +40,86 @@ the *@swagger* comment, should be followed by the API path `/api/v1/some/awesome
 * /api/v1/login
 *   patch:
 */
-HOW TO USE
+
 ```
-### Important tags/properties
+| Methods | description |
+| ------- | ----------- |
+| apiPath | the actual route Path for your api. ie. `/api/v1/users/login` |
+| method | the request methods to be used. e.g **POST, GET, PATCH, DELETE, etc** |
+| group | |
+| routeDescription | a short description of what the API route does e.g users can authenticate users session |
+| responseType | expected response content type. eg. application/json |
+| inputName | specify input name, if needed |
+| inputDescription | describe input, what does the input do |
+| responseCode | the status code for the expected response. i.e: **200:** |
+| responseDescription | the description of the expected status code |
+
+## Sample Template
+```
+/**
+ * @swagger
+ * {apiPath}:
+ *   {method}:
+ *     tags:
+ *       - {group}
+ *     description: {routeDescription}
+ *     produces:
+ *       - {responseType}
+ *     parameters:
+ *       - name: {inputName}
+ *         description: {inputDescription}
+ *         in: body
+ *         required: {inputRequired}
+ *
+ *         schema:
+ *           $ref: '#/definitions/{group}'
+ *     responses:
+ *       {responseCode}:
+ *         description: {responseDescription}
+ *       400:
+ *         description: Bad request.
+ *       401:
+ *         description: Authorization information is missing or invalid.
+ *       404:
+ *        description: A user with the specified ID was not found.
+ *       5XX:
+ *        description: Unexpected error.
+ */
+```
 
 ***
-| property | description | how_to_use |
-| -------- | ----------- | --- |
-| method | this should be replaced with the request method to be used e.g. **POST, GET, PATCH** | **post:** |
-| tagDefination | this is the group in which the route falls under. eg. `/api/v1/users/login` would be written as `- users`, because it belongs to the users classification | **- users** |
-***
+### Example of use case:
 ```
+/**
+ * @swagger
+ * /api/users:
+ *   post:
+ *     tags:
+ *       - tags
+ *     description: Creates a new user
+ *     produces:
+ *       - application/json
+ *     parameters:
+ *       - name: tarun
+ *         description: user object
+ *         in: body
+ *         required: true
+ *         schema:
+ *           $ref: '#/definitions/user'
+ *     responses:
+ *       200:
+ *         description: Successfully created
+ *       400:
+ *         description: Bad request.
+ *       401:
+ *         description: Authorization information is missing or invalid.
+ *       404:
+ *        description: A user with the specified ID was not found.
+ *       5XX:
+ *        description: Unexpected error.
+ */
+```
+***
  /**
  * @swagger
  * definition:
