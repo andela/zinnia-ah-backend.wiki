@@ -4,7 +4,7 @@
 
 #### The syntax used in writing API documentation for this project.
 
-| SYNTEX | DESCRIPTION |
+| SYNTAX | DESCRIPTION |
 | ------ | ----------- |
 | @swagger | start tag, must be placed before defination of any api comment |
 | $ref: '#/defination/{group}'| used to reference api defination group |
