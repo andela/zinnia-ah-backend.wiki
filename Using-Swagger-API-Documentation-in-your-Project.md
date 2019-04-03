@@ -1,5 +1,5 @@
 # Using Swagger API Documentation in your Project
-
+### for better understanding please visit: [official swagger-jsdoc](https://github.com/Surnet/swagger-jsdoc/blob/master/docs/GETTING-STARTED.md)
 #### THIS IS NOT A GUIDE ON HOW TO INSTALL OR CONFIGURE SWAGGER.
 
 #### The syntax used in writing API documentation for this project.
